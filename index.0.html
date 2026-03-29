@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daelton Amaral · QA Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:       #f0f4f8;
+  --surface:  #ffffff;
+  --blue:     #2563eb;
+  --blue-lt:  #eff6ff;
+  --blue-md:  #dbeafe;
+  --navy:     #0f172a;
+  --text:     #1e293b;
+  --muted:    #64748b;
+  --dim:      #94a3b8;
+  --border:   #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow:    0 4px 16px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.04);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── LAYOUT ──────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  gap: 3rem;
+}
+
+/* ── SIDEBAR ─────────────────────────────── */
+aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 4rem 0;
+  padding-right: 2.5rem;
+  gap: 2rem;
+}
+
+.profile { margin-bottom: 0.5rem; }
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--blue), #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.name {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.role {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--blue);
+  margin-bottom: 0.75rem;
+}
+
+.bio {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* STATUS */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 100px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #15803d;
+  width: fit-content;
+  margin-top: 0.75rem;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(34,197,94,0); }
+}
+
+/* NAV */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-link.active {
+  background: var(--blue-lt);
+  color: var(--blue);
+  box-shadow: none;
+}
+
+.nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.nav-link.active .nav-dot { background: var(--blue); }
+.nav-link:hover .nav-dot  { background: var(--muted); }
+
+/* SOCIALS */
+.sidebar-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.soc-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-weight: 400;
+}
+
+.soc-link:hover {
+  color: var(--blue);
+  background: var(--blue-lt);
+}
+
+.soc-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--border);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.soc-link:hover .soc-icon {
+  background: var(--blue-md);
+  color: var(--blue);
+}
+
+/* ── MAIN ────────────────────────────────── */
+main { padding: 4rem 0; }
+
+/* SECTIONS */
+section {
+  margin-bottom: 5rem;
+  scroll-margin-top: 4rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.section-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--blue-lt);
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  border: 1px solid var(--blue-md);
+}
+
+/* ABOUT */
+.about-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.about-card p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 0.85rem;
+}
+
+.about-card p:last-child { margin-bottom: 0; }
+.about-card strong { color: var(--text); font-weight: 600; }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat {
+  text-align: center;
+  padding: 0.75rem;
+  background: var(--bg);
+  border-radius: 10px;
+}
+
+.stat-n {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-l {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* EXPERIENCE */
+.exp-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.exp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: all 0.25s cubic-bezier(.4,0,.2,1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--blue);
+  opacity: 0;
+  transition: opacity 0.25s;
+  border-radius: 3px 0 0 3px;
+}
+
+.exp-card:hover {
+  border-color: var(--blue-md);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.exp-card:hover::before { opacity: 1; }
+
+.exp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.exp-title-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.exp-period-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--dim);
+  background: var(--bg);
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.exp-co {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--blue);
+  margin-bottom: 0.75rem;
+}
+
+.exp-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  padding: 0.22rem 0.6rem;
+  background: var(--blue-lt);
+  border: 1px solid var(--blue-md);
+  border-radius: 6px;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+/* SKILLS */
+.skills-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-group:last-child { border-bottom: none; padding-bottom: 0; }
+.skill-group:first-child { padding-top: 0; }
+
+.sg-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-top: 0.2rem;
+}
+
+.sg-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.pill {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.28rem 0.7rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.pill:hover {
+  background: var(--blue-lt);
+  border-color: var(--blue-md);
+  color: var(--blue);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* PROJECTS */
+.project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.proj-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.proj-card::after {
+  content: '↗';
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 1rem;
+  color: var(--border);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.proj-card:hover {
+  border-color: var(--blue-md);
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+.proj-card:hover::after {
+  color: var(--blue);
+  transform: translate(2px, -2px);
+}
+
+.proj-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blue-lt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--blue-md);
+}
+
+.proj-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  padding-right: 1.5rem;
+  line-height: 1.3;
+}
+
+.proj-desc {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+/* BLOG */
+.blog-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.blog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(.4,0,.2,1);
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.blog-card:hover {
+  border-color: var(--blue-md);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.blog-card:hover .blog-arrow { transform: translateX(4px); color: var(--blue); }
+
+.blog-month {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--dim);
+  min-width: 52px;
+  padding-top: 0.2rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.blog-body { flex: 1; min-width: 0; }
+
+.blog-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.blog-excerpt {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+.blog-meta { display: flex; align-items: center; gap: 0.75rem; }
+
+.blog-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--blue);
+  background: var(--blue-lt);
+  border: 1px solid var(--blue-md);
+  border-radius: 100px;
+  padding: 0.18rem 0.55rem;
+}
+
+.blog-arrow {
+  font-size: 0.8rem;
+  color: var(--dim);
+  transition: transform 0.2s, color 0.2s;
+  margin-left: auto;
+}
+
+/* CONTACT */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+
+.contact-card:hover {
+  border-color: var(--blue-md);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.cc-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blue-lt);
+  border: 1px solid var(--blue-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.cc-label { font-size: 0.72rem; color: var(--dim); margin-bottom: 0.2rem; font-weight: 500; }
+.cc-value { font-size: 0.88rem; color: var(--text); font-weight: 600; }
+
+/* FOOTER */
+footer {
+  margin-top: 2rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-text {
+  font-size: 0.78rem;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+.footer-text a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-text a:hover { color: var(--blue); }
+
+/* ARTICLE MODAL */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.5);
+  z-index: 900;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+.modal-bg.open { display: flex; }
+
+.modal-box {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  margin: auto;
+  animation: modal-in 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.modal-close-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.modal-close {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--muted);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.modal-close:hover { background: var(--border); color: var(--text); }
+
+.m-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--blue);
+  background: var(--blue-lt);
+  border: 1px solid var(--blue-md);
+  border-radius: 100px;
+  padding: 0.22rem 0.65rem;
+}
+
+.m-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin-bottom: 2rem;
+  line-height: 1.3;
+}
+
+.m-body h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 1.75rem 0 0.6rem;
+}
+
+.m-body p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 0.9rem;
+}
+
+.m-body p strong { color: var(--text); font-weight: 600; }
+
+.m-body ul {
+  margin: 0.5rem 0 1rem 1.25rem;
+}
+
+.m-body li {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 0.3rem;
+}
+
+.m-body pre {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.m-body code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--blue);
+}
+
+.m-body p code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8rem;
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; padding: 2.5rem 0 1.5rem; }
+  main { padding: 0 0 3rem; }
+  .project-grid, .contact-grid { grid-template-columns: 1fr; }
+  .skill-group { grid-template-columns: 1fr; gap: 0.5rem; }
+  .stats-row { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside>
+    <div class="profile">
+      <div class="avatar">DA</div>
+      <h1 class="name">Daelton<br>Amaral</h1>
+      <p class="role">QA Engineer · Mobile · DevOps</p>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        Disponível para oportunidades
+      </div>
+      <p class="bio" style="margin-top:1rem;">
+        Garantindo qualidade de ponta a ponta — do planejamento ao deploy e publicação nas lojas.
+      </p>
+    </div>
+
+    <nav>
+      <a href="#about"      class="nav-link active"><span class="nav-dot"></span> Sobre</a>
+      <a href="#experience" class="nav-link">       <span class="nav-dot"></span> Experiência</a>
+      <a href="#skills"     class="nav-link">       <span class="nav-dot"></span> Habilidades</a>
+      <a href="#projects"   class="nav-link">       <span class="nav-dot"></span> Projetos</a>
+      <a href="#blog"       class="nav-link">       <span class="nav-dot"></span> Artigos</a>
+      <a href="#contact"    class="nav-link">       <span class="nav-dot"></span> Contato</a>
+    </nav>
+
+    <div class="sidebar-socials">
+      <a href="https://github.com/daelton56-cmd" target="_blank" class="soc-link">
+        <div class="soc-icon">GH</div>
+        <span>github.com/daelton56-cmd</span>
+      </a>
+      <a href="https://linkedin.com/in/daelton-amaral" target="_blank" class="soc-link">
+        <div class="soc-icon">in</div>
+        <span>linkedin.com/in/daelton-amaral</span>
+      </a>
+      <a href="mailto:daelton55@gmail.com" class="soc-link">
+        <div class="soc-icon">@</div>
+        <span>daelton55@gmail.com</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-chip">sobre</span>
+      </div>
+      <div class="about-card reveal">
+        <p>
+          Analista de QA com mais de <strong>4 anos de experiência</strong> atuando em plataformas ERP,
+          aplicativos mobile React Native/Expo e sistemas web. Trabalho no ciclo completo de qualidade —
+          planejamento, execução, automação, documentação e publicação nas lojas.
+        </p>
+        <p>
+          Tenho vivência prática com <strong>Cypress, Robot Framework e Selenium</strong> para automação,
+          <strong>SQL Server</strong> para validação de dados e ambientes <strong>Windows Server/IIS</strong>
+          para deploy. Gerencio builds Android e iOS com EAS e Gradle.
+        </p>
+        <p>
+          Além do técnico, atuo na estruturação de processos de QA — Shift Left, DoR, SemVer —
+          e no alinhamento de times. Acredito que qualidade não é uma fase final: é cultura de desenvolvimento.
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-n">4+</div>
+            <div class="stat-l">anos de<br>experiência</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">11</div>
+            <div class="stat-l">apps nas<br>lojas</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">3</div>
+            <div class="stat-l">empresas de<br>tecnologia</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <span class="section-chip">experiência</span>
+      </div>
+      <div class="exp-list">
+
+        <div class="exp-card reveal">
+          <div class="exp-head">
+            <div class="exp-title-text">Analista de QA · Analista de Software</div>
+            <span class="exp-period-badge">Out 2025 — Atual</span>
+          </div>
+          <div class="exp-co">EGS Sistemas — São José dos Pinhais, PR</div>
+          <p class="exp-desc">
+            QA de plataforma ERP com múltiplos módulos. Gerencio publicação de aplicativos
+            React Native/Expo nas lojas, builds com EAS e Gradle, testes de segurança (XSS, SQLi),
+            API e regressão. Trabalho com SQL Server e deploy em IIS/Windows Server.
+          </p>
+          <div class="tags">
+            <span class="tag">React Native</span><span class="tag">Robot Framework</span>
+            <span class="tag">SQL Server</span><span class="tag">EAS Build</span>
+            <span class="tag">IIS</span><span class="tag">GitHub Actions</span>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-head">
+            <div class="exp-title-text">QA Engineer · Dev Front-end</div>
+            <span class="exp-period-badge">Jan — Mai 2025</span>
+          </div>
+          <div class="exp-co">Projeto Independente — Software de Gestão</div>
+          <p class="exp-desc">
+            Desenvolvimento e QA de software de gestão com FlutterFlow e Firebase.
+            Automação de testes front-end com Cypress e Selenium.
+          </p>
+          <div class="tags">
+            <span class="tag">Cypress</span><span class="tag">FlutterFlow</span><span class="tag">Firebase</span>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-head">
+            <div class="exp-title-text">QA Pleno</div>
+            <span class="exp-period-badge">Out 2023 — Nov 2024</span>
+          </div>
+          <div class="exp-co">Instivo Retail Tech</div>
+          <p class="exp-desc">
+            Automação back-end com Postman e front-end com Cypress em startup de tecnologia para varejo.
+            Testes funcionais, E2E, regressivos e de banco (PostgreSQL). Jira, Figma, documentação de QA.
+          </p>
+          <div class="tags">
+            <span class="tag">Cypress</span><span class="tag">Postman</span>
+            <span class="tag">PostgreSQL</span><span class="tag">Jira</span>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-head">
+            <div class="exp-title-text">Técnico de Homologação</div>
+            <span class="exp-period-badge">Jan — Out 2023</span>
+          </div>
+          <div class="exp-co">Topdata Sistemas de Automação</div>
+          <p class="exp-desc">
+            Testes de software e hardware — catracas, relógios de ponto, controle de acesso, reconhecimento facial.
+            Criação de planos de teste e manuais de usuário.
+          </p>
+          <div class="tags">
+            <span class="tag">Hardware Testing</span><span class="tag">Documentação</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-chip">habilidades</span>
+      </div>
+      <div class="skills-card reveal">
+        <div class="skill-group">
+          <span class="sg-label">Testes</span>
+          <div class="sg-pills">
+            <span class="pill">Manual</span><span class="pill">Automatizado</span><span class="pill">Regressão</span>
+            <span class="pill">E2E</span><span class="pill">Exploratório</span><span class="pill">API</span>
+            <span class="pill">Mobile</span><span class="pill">Segurança</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="sg-label">Automação</span>
+          <div class="sg-pills">
+            <span class="pill">Cypress</span><span class="pill">Robot Framework</span><span class="pill">Selenium</span>
+            <span class="pill">Postman</span><span class="pill">Appium</span><span class="pill">ADB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="sg-label">Mobile</span>
+          <div class="sg-pills">
+            <span class="pill">React Native</span><span class="pill">Expo</span><span class="pill">EAS Build</span>
+            <span class="pill">Gradle</span><span class="pill">Google Play</span><span class="pill">App Store</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="sg-label">DevOps</span>
+          <div class="sg-pills">
+            <span class="pill">GitHub Actions</span><span class="pill">IIS</span>
+            <span class="pill">Windows Server</span><span class="pill">Node.js</span><span class="pill">Git</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="sg-label">Banco de dados</span>
+          <div class="sg-pills">
+            <span class="pill">SQL Server</span><span class="pill">PostgreSQL</span>
+            <span class="pill">MySQL</span><span class="pill">Firebase</span><span class="pill">DDL · DML</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="sg-label">Linguagens</span>
+          <div class="sg-pills">
+            <span class="pill">JavaScript</span><span class="pill">Python</span>
+            <span class="pill">SQL</span><span class="pill">HTML · CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-chip">projetos</span>
+      </div>
+      <div class="project-grid">
+        <a href="https://github.com/daelton56-cmd/qa-cypress-boilerplate" target="_blank" class="proj-card reveal">
+          <div class="proj-icon">⚡</div>
+          <div class="proj-name">qa-cypress-boilerplate</div>
+          <p class="proj-desc">Estrutura base para automação E2E com Cypress. Page Object Model, fixtures e custom commands prontos para escalar.</p>
+          <div class="tags">
+            <span class="tag">Cypress</span><span class="tag">JavaScript</span><span class="tag">POM</span>
+          </div>
+        </a>
+        <a href="https://github.com/daelton56-cmd/qa-robot-scripts" target="_blank" class="proj-card reveal">
+          <div class="proj-icon">🤖</div>
+          <div class="proj-name">qa-robot-scripts</div>
+          <p class="proj-desc">Scripts com Robot Framework cobrindo testes web, API e mobile. Keywords reutilizáveis e variáveis centralizadas.</p>
+          <div class="tags">
+            <span class="tag">Robot Framework</span><span class="tag">Python</span><span class="tag">API</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <div class="section-header">
+        <span class="section-chip">artigos</span>
+      </div>
+      <div class="blog-list">
+
+        <div class="blog-card reveal" onclick="openModal('a1')">
+          <div class="blog-month">MAR<br>2026</div>
+          <div class="blog-body">
+            <div class="blog-title">Como escrever testes de regressão que realmente funcionam</div>
+            <p class="blog-excerpt">A maioria dos times trata regressão como checklist. Veja como transformar isso em uma rede de segurança real com Golden Sets e automação estratégica.</p>
+            <div class="blog-meta">
+              <span class="blog-chip">Regressão</span>
+            </div>
+          </div>
+          <div class="blog-arrow">→</div>
+        </div>
+
+        <div class="blog-card reveal" onclick="openModal('a2')">
+          <div class="blog-month">FEV<br>2026</div>
+          <div class="blog-body">
+            <div class="blog-title">Publicando apps React Native: o que ninguém te conta</div>
+            <p class="blog-excerpt">Keystore, EAS vs Gradle, review da Apple, suspensões no Google Play — tudo que você precisa saber antes de clicar em publicar.</p>
+            <div class="blog-meta">
+              <span class="blog-chip">Mobile</span>
+            </div>
+          </div>
+          <div class="blog-arrow">→</div>
+        </div>
+
+        <div class="blog-card reveal" onclick="openModal('a3')">
+          <div class="blog-month">JAN<br>2026</div>
+          <div class="blog-body">
+            <div class="blog-title">Testes de segurança no ERP: XSS e SQL Injection na prática</div>
+            <p class="blog-excerpt">Como identificar vulnerabilidades reais em sistemas ERP sem ser especialista em pentest — e como documentar o que você encontrar.</p>
+            <div class="blog-meta">
+              <span class="blog-chip">Segurança</span>
+            </div>
+          </div>
+          <div class="blog-arrow">→</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-chip">contato</span>
+      </div>
+      <div class="contact-grid reveal">
+        <a href="mailto:daelton55@gmail.com" class="contact-card">
+          <div class="cc-icon">@</div>
+          <div>
+            <div class="cc-label">EMAIL</div>
+            <div class="cc-value">daelton55@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/daelton-amaral" target="_blank" class="contact-card">
+          <div class="cc-icon">in</div>
+          <div>
+            <div class="cc-label">LINKEDIN</div>
+            <div class="cc-value">daelton-amaral</div>
+          </div>
+        </a>
+        <a href="https://github.com/daelton56-cmd" target="_blank" class="contact-card">
+          <div class="cc-icon">GH</div>
+          <div>
+            <div class="cc-label">GITHUB</div>
+            <div class="cc-value">daelton56-cmd</div>
+          </div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="cc-icon" style="background:#f0fdf4;border-color:#bbf7d0;">📍</div>
+          <div>
+            <div class="cc-label">LOCALIZAÇÃO</div>
+            <div class="cc-value">Curitiba, PR · Remoto</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="footer-text">
+        © 2026 Daelton Amaral ·
+        <a href="https://github.com/daelton56-cmd" target="_blank">GitHub</a> ·
+        <a href="https://linkedin.com/in/daelton-amaral" target="_blank">LinkedIn</a>
+      </p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <div class="modal-close-row">
+      <span class="m-tag" id="m-tag"></span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <h1 class="m-title" id="m-title"></h1>
+    <div class="m-body" id="m-body"></div>
+  </div>
+</div>
+
+<script>
+// ── ACTIVE NAV ────────────────────────────
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(n => n.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { threshold: 0.35 });
+
+sections.forEach(s => navObs.observe(s));
+
+// ── REVEAL ON SCROLL ──────────────────────
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── ARTICLES ──────────────────────────────
+const articles = {
+  a1: {
+    tag: 'Regressão · Mar 2026',
+    title: 'Como escrever testes de regressão que realmente funcionam',
+    body: `
+      <h2>O problema com a regressão tradicional</h2>
+      <p>A maioria dos times de QA trata testes de regressão como uma lista de tarefas: roda tudo antes de cada release, marca como OK e segue em frente. O problema é que essa abordagem cria uma falsa sensação de segurança.</p>
+      <p>Depois de anos testando plataformas ERP e aplicativos mobile, desenvolvi práticas que transformam regressão de checklist mecânico em uma rede de segurança real.</p>
+      <h2>1. Mapear fluxos críticos, não funcionalidades</h2>
+      <p>A primeira pergunta não é "quais telas preciso testar?" mas "quais fluxos, se quebrados, causam impacto direto no usuário?" Em um ERP, o fluxo de emissão de nota fiscal é mais crítico que a tela de configurações.</p>
+      <h2>2. Criar Golden Sets</h2>
+      <p>Um <strong>Golden Set</strong> é um conjunto fixo de cenários que cobre os fluxos críticos e nunca muda — a menos que o sistema mude fundamentalmente. Base estável, rápida de executar e confiável.</p>
+      <pre><code># Golden Set — módulo de login
+TC_001 - Login válido → acesso liberado
+TC_002 - Senha incorreta → mensagem de erro
+TC_003 - Usuário inexistente → mensagem de erro
+TC_004 - Sessão expirada → redirecionamento
+TC_005 - Logout → sessão encerrada</code></pre>
+      <h2>3. Diferenciar regressão de smoke test</h2>
+      <p>Smoke test é verificação rápida pós-deploy: o sistema subiu? As funcionalidades básicas respondem? Regressão é mais profunda: os fluxos críticos continuam funcionando após as mudanças?</p>
+      <h2>4. Automatizar o que se repete</h2>
+      <p>Testes que rodam toda sprint são candidatos à automação. Com Cypress ou Robot Framework, você transforma um ciclo manual de horas em minutos. Mas automatize depois de estabilizar o fluxo manualmente.</p>
+      <h2>5. Documentar as evidências</h2>
+      <p>Uma regressão sem evidência é uma regressão não feita. Screenshots, logs, gravações — tudo isso forma o rastro de auditoria que justifica a aprovação ou rejeição de um release.</p>
+    `
+  },
+  a2: {
+    tag: 'Mobile · Fev 2026',
+    title: 'Publicando apps React Native: o que ninguém te conta',
+    body: `
+      <h2>Por que publicar parece tão difícil?</h2>
+      <p>Desenvolver o app é a parte que os tutoriais cobrem bem. Mas publicar — configurar o build, assinar o APK, navegar pelo Play Console, lidar com rejeições da Apple — é onde a maioria perde tempo sem necessidade.</p>
+      <p>Depois de gerenciar a publicação de mais de 11 aplicativos React Native, esse é o guia que eu gostaria de ter tido no começo.</p>
+      <h2>1. Keystore: guarde como ouro</h2>
+      <p>O keystore é o arquivo de assinatura do seu app no Android. Sem ele, você não consegue publicar atualizações. Perder o keystore significa criar um app novo com outro package name — perdendo todos os usuários instalados.</p>
+      <pre><code>keytool -genkeypair -v \
+  -keystore meu-app.keystore \
+  -alias meu-alias \
+  -keyalg RSA -keysize 2048 \
+  -validity 10000</code></pre>
+      <h2>2. EAS Build vs Gradle local</h2>
+      <p>Para a maioria dos projetos Expo/React Native, o <strong>EAS Build</strong> é a escolha certa: build em nuvem, sem precisar de Mac para iOS. Para projetos com código nativo customizado, o Gradle local dá mais controle.</p>
+      <h2>3. Review da Apple é imprevisível</h2>
+      <ul>
+        <li>Forneça credenciais de teste funcionais na submissão</li>
+        <li>Explique funcionalidades não óbvias nas notas de revisão</li>
+        <li>Evite termos como "beta" ou "teste" no nome do app</li>
+        <li>Garanta que todas as permissões solicitadas sejam usadas</li>
+      </ul>
+      <h2>4. Suspensões no Google Play: como resolver</h2>
+      <p>Recebi uma suspensão por "Título Enganoso". O recurso exige argumentação técnica em inglês, evidências da legitimidade do produto. Seja direto, técnico e objetivo — o time do Google avalia evidências, não argumentos persuasivos.</p>
+    `
+  },
+  a3: {
+    tag: 'Segurança · Jan 2026',
+    title: 'Testes de segurança no ERP: XSS e SQL Injection na prática',
+    body: `
+      <h2>Por que QA precisa pensar em segurança?</h2>
+      <p>O analista de QA tem o acesso mais completo ao sistema, conhece os fluxos e pode identificar vulnerabilidades básicas que um pentester externo levaria horas para mapear. Não é necessário ser especialista.</p>
+      <h2>XSS — Cross-Site Scripting</h2>
+      <p>XSS ocorre quando o sistema não sanitiza entradas e permite que código JavaScript seja injetado. Teste básico com payloads em campos de texto:</p>
+      <pre><code>&lt;script&gt;alert('XSS')&lt;/script&gt;
+&lt;img src=x onerror=alert('XSS')&gt;
+"&gt;&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>
+      <p>Em sistemas ERP, campos como nome do cliente, observações e descrições são candidatos frequentes.</p>
+      <h2>SQL Injection</h2>
+      <p>Acontece quando entradas são concatenadas diretamente em queries SQL sem sanitização:</p>
+      <pre><code>' OR '1'='1
+'; DROP TABLE users; --
+' UNION SELECT null, username, password FROM users --</code></pre>
+      <h2>Como documentar</h2>
+      <ul>
+        <li><strong>Local:</strong> URL, campo, funcionalidade afetada</li>
+        <li><strong>Payload:</strong> o input exato que reproduz o problema</li>
+        <li><strong>Comportamento observado</strong> vs <strong>esperado</strong></li>
+        <li><strong>Criticidade:</strong> Crítica / Alta / Média / Baixa</li>
+        <li><strong>Evidência:</strong> screenshot ou vídeo</li>
+      </ul>
+      <h2>Onde testar primeiro</h2>
+      <p>Priorize campos que recebem entrada do usuário e interagem com banco: formulários de busca, filtros, cadastros. Em ERP, módulos de relatório e exportação têm superfície de ataque maior.</p>
+    `
+  }
+};
+
+function openModal(id) {
+  const a = articles[id];
+  document.getElementById('m-tag').textContent = a.tag;
+  document.getElementById('m-title').textContent = a.title;
+  document.getElementById('m-body').innerHTML = a.body;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
